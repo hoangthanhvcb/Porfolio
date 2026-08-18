@@ -1,0 +1,13 @@
+# Ignore everything by default because this folder contains course materials,
+# PDFs, Word files, archives, and reference datasets not meant for the repo.
+*
+
+# Keep the portfolio website and research artifacts.
+!.gitignore
+!README.md
+!index.html
+!chay_mo_hinh_thi_truong_dien.py
+!ket_qua_mo_hinh_thi_truong_dien_IIP_2021_6T2026.md
+!phan_tich_du_lieu_thi_truong_dien_IIP_2021_6T2026.md
+!notebooklm_nghien_cuu_thi_truong_dien_iip.md
+

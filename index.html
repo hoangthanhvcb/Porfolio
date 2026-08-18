@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio nghiên cứu cá nhân">
+  <title>Portfolio nghiên cứu | Họ và tên</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #2f6f9f;
+      --ink: #243447;
+      --muted: #627184;
+      --paper: #ffffff;
+      --soft: #f3f7fa;
+      --line: #dbe4eb;
+      --accent: #d9a441;
+      --shadow: 0 18px 50px rgba(23, 54, 93, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: -5rem;
+      left: 1rem;
+      z-index: 10;
+      padding: .65rem 1rem;
+      color: white;
+      background: var(--navy);
+      border-radius: .4rem;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      width: min(1080px, calc(100% - 2rem));
+      min-height: 4.2rem;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-weight: 750;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: .35rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu a {
+      display: block;
+      padding: .45rem .75rem;
+      color: var(--muted);
+      border-radius: .45rem;
+      font-size: .94rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: var(--navy);
+      background: #eaf1f6;
+    }
+
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 164, 65, .25), transparent 22rem),
+        linear-gradient(135deg, #102947, var(--navy) 58%, #285f87);
+    }
+
+    .hero-inner {
+      width: min(1080px, calc(100% - 2rem));
+      min-height: 440px;
+      margin: auto;
+      padding: 6.5rem 0 5.5rem;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .eyebrow {
+      margin: 0 0 .8rem;
+      color: #f0c878;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 8vw, 5.7rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.02;
+    }
+
+    .role {
+      margin: 1.15rem 0 0;
+      color: #d7e4ee;
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    }
+
+    main {
+      width: min(1080px, calc(100% - 2rem));
+      margin: -2.5rem auto 0;
+      position: relative;
+    }
+
+    section {
+      margin-bottom: 1.5rem;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      background: var(--paper);
+      border: 1px solid rgba(219, 228, 235, .8);
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-number {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+
+    h2 {
+      margin: 0 0 1.4rem;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    h3 {
+      margin: 0 0 .8rem;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 0;
+      color: #354b61;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.12rem, 2.4vw, 1.32rem);
+    }
+
+    .topic {
+      margin: 2rem 0 1rem;
+      padding-left: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .topic strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .note {
+      margin: 2rem 0 0;
+      padding: 1rem 1.2rem;
+      color: #4f6172;
+      background: #f7fafc;
+      border: 1px dashed #afc1cf;
+      border-radius: .6rem;
+      font-size: .92rem;
+    }
+
+    .publication-empty {
+      padding: 2.2rem;
+      text-align: center;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+    }
+
+    .publication-empty p {
+      margin: .25rem auto 0;
+      color: var(--muted);
+    }
+
+    .research-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .metric-card {
+      padding: 1.2rem;
+      background: #f7fafc;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .metric-card strong {
+      display: block;
+      margin-top: .35rem;
+      color: var(--navy);
+      font-size: 1.7rem;
+      line-height: 1.15;
+    }
+
+    .metric-card p {
+      margin: .45rem 0 0;
+      color: #4f6172;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    .model-table-wrap {
+      margin: 2rem 0;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+    }
+
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: .94rem;
+    }
+
+    .model-table th,
+    .model-table td {
+      padding: .8rem .95rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .model-table th {
+      color: var(--navy);
+      background: #f7fafc;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .model-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: .85rem;
+      margin: 1.3rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .insight-list li {
+      padding-left: 1rem;
+      border-left: 4px solid #1f7a5f;
+      color: #354b61;
+    }
+
+    footer {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .chatbot {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 20;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    .chatbot-toggle {
+      width: 3.6rem;
+      height: 3.6rem;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: #1f7a5f;
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 16px 34px rgba(31, 122, 95, .32);
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .chatbot-toggle:hover {
+      background: #17624c;
+      transform: translateY(-2px);
+    }
+
+    .chatbot-window {
+      width: min(380px, calc(100vw - 2rem));
+      max-height: min(640px, calc(100vh - 6rem));
+      margin-bottom: .85rem;
+      display: none;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      box-shadow: 0 22px 65px rgba(36, 52, 71, .22);
+    }
+
+    .chatbot.open .chatbot-window {
+      display: block;
+    }
+
+    .chatbot-header {
+      padding: 1rem;
+      color: white;
+      background: #17365d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+    }
+
+    .chatbot-title {
+      margin: 0;
+      color: white;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+
+    .chatbot-subtitle {
+      margin: .15rem 0 0;
+      color: #d7e4ee;
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .chatbot-close {
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+      color: white;
+      background: rgba(255, 255, 255, .12);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .chatbot-messages {
+      height: 250px;
+      padding: 1rem;
+      overflow-y: auto;
+      background: #f7fafc;
+    }
+
+    .chat-message {
+      width: fit-content;
+      max-width: 92%;
+      margin: 0 0 .7rem;
+      padding: .7rem .85rem;
+      border-radius: .75rem;
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    .chat-message.bot {
+      color: #243447;
+      background: white;
+      border: 1px solid #e2eaf0;
+      border-top-left-radius: .25rem;
+    }
+
+    .chat-message.user {
+      margin-left: auto;
+      color: white;
+      background: #1f7a5f;
+      border-top-right-radius: .25rem;
+    }
+
+    .chatbot-form {
+      padding: 1rem;
+      display: grid;
+      gap: .75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .chatbot-field {
+      display: grid;
+      gap: .35rem;
+    }
+
+    .chatbot-field label {
+      color: var(--navy);
+      font-size: .86rem;
+      font-weight: 750;
+    }
+
+    .chatbot-field input,
+    .chatbot-field textarea {
+      width: 100%;
+      padding: .7rem .75rem;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #cfdbe4;
+      border-radius: .5rem;
+      font: inherit;
+      font-size: .94rem;
+      line-height: 1.45;
+    }
+
+    .chatbot-field textarea {
+      min-height: 5.8rem;
+      resize: vertical;
+    }
+
+    .chatbot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .chatbot-send,
+    .chatbot-reset,
+    .chatbot-download {
+      min-height: 2.65rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .chatbot-send {
+      flex: 1;
+      min-width: 9rem;
+      color: white;
+      background: #1f7a5f;
+      border: 0;
+    }
+
+    .chatbot-reset,
+    .chatbot-download {
+      padding: 0 .8rem;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    .chatbot-status {
+      min-height: 1.4rem;
+      margin: .7rem 0 0;
+      color: #1f7a5f;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 650px) {
+      body { font-size: 16px; }
+      .nav-inner { align-items: flex-start; padding: .8rem 0; }
+      .brand { padding-top: .4rem; }
+      .menu { flex-direction: column; align-items: flex-end; }
+      .menu a { padding: .25rem .5rem; }
+      .hero-inner { min-height: 380px; padding-top: 4.5rem; }
+      main { margin-top: -1.5rem; }
+      section { border-radius: .75rem; }
+      .research-summary {
+        grid-template-columns: 1fr;
+      }
+      .chatbot {
+        right: .85rem;
+        bottom: .85rem;
+      }
+      .chatbot-window {
+        max-height: calc(100vh - 5.5rem);
+      }
+      .chatbot-messages {
+        height: 220px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      .site-nav, .note, .chatbot { display: none; }
+      body { background: white; }
+      .hero { color: var(--ink); background: white; }
+      .role { color: var(--muted); }
+      main { margin-top: 0; }
+      section { border: 0; box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đi đến nội dung chính</a>
+
+  <nav class="site-nav" aria-label="Mục lục">
+    <div class="nav-inner">
+      <a class="brand" href="#trang-chu">Portfolio nghiên cứu</a>
+      <ul class="menu">
+        <li><a href="#trang-chu">Trang chủ</a></li>
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#ket-qua-mo-hinh">Kết quả mô hình</a></li>
+        <li><a href="#notebooklm">NotebookLM</a></li>
+        <li><a href="#cong-bo">Công bố</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="trang-chu">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Hồ sơ học thuật cá nhân</p>
+        <!-- Thay dòng dưới bằng họ tên của bạn -->
+        <h1>Họ và tên</h1>
+        <!-- Thay dòng dưới bằng chức danh học thuật của bạn -->
+        <p class="role">Chức danh học thuật · Cơ quan công tác</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="noi-dung">
+    <section id="gioi-thieu" aria-labelledby="tieu-de-gioi-thieu">
+      <span class="section-number">01 / GIỚI THIỆU</span>
+      <h2 id="tieu-de-gioi-thieu">Định hướng nghiên cứu</h2>
+
+      <div class="topic">
+        <strong>Đề tài mẫu</strong>
+        Ứng dụng AI tạo sinh và ChatGPT trong giáo dục đại học tại Việt Nam
+      </div>
+
+      <!-- Dán đoạn research gap Buổi 1 của bạn vào phần này -->
+      <p class="lead">
+        Các nghiên cứu hiện có về AI tạo sinh trong giáo dục đại học chủ yếu sử dụng
+        thiết kế cắt ngang, trong khi bằng chứng theo dõi dài hạn về tác động đến kết
+        quả học tập còn hạn chế. Bối cảnh Việt Nam vẫn chưa được khảo sát chuyên sâu,
+        đặc biệt về sự khác biệt giữa các ngành học và vai trò điều tiết của năng lực
+        số. Nghiên cứu của tôi hướng đến việc làm rõ khoảng trống này bằng cách xem xét
+        cách người học tiếp nhận và sử dụng AI tạo sinh trong những bối cảnh học tập cụ
+        thể. Qua đó, nghiên cứu kỳ vọng đóng góp bằng chứng thực nghiệm phù hợp hơn với
+        giáo dục đại học Việt Nam.
+      </p>
+
+      <p class="note">
+        <strong>Ghi chú chỉnh sửa:</strong> Đây là nội dung mẫu được rút từ các gap gợi
+        ý trong tài liệu Buổi 1. Hãy thay đoạn trên bằng research gap thật của bạn nếu
+        đã lưu kết quả riêng.
+      </p>
+    </section>
+
+    <section id="ket-qua-mo-hinh" aria-labelledby="tieu-de-ket-qua-mo-hinh">
+      <span class="section-number">02 / KẾT QUẢ MÔ HÌNH</span>
+      <h2 id="tieu-de-ket-qua-mo-hinh">Phân tích thị trường điện và IIP</h2>
+
+      <p class="lead">
+        Bộ dữ liệu gồm 66 quan sát tháng giai đoạn 01/2021-06/2026, kết hợp sản
+        lượng điện, tiêu thụ điện, giá điện, IIP, GDP và nhiệt độ đại diện Việt Nam.
+        Các mô hình OLS sử dụng sai số chuẩn robust HC1 để đánh giá ý nghĩa thống kê
+        của các yếu tố ảnh hưởng đến cầu và sản xuất điện.
+      </p>
+
+      <div class="research-summary" aria-label="Tóm tắt kết quả mô hình">
+        <div class="metric-card">
+          <span>Mô hình cầu tốt nhất</span>
+          <strong>R² = 0,9659</strong>
+          <p>Mô hình có hiệu ứng tháng giải thích rất tốt biến động tiêu thụ điện.</p>
+        </div>
+
+        <div class="metric-card">
+          <span>Tác động thời tiết</span>
+          <strong>CDD24 ***</strong>
+          <p>Biến mức độ nóng có hệ số dương và ý nghĩa 1% trong mô hình cầu cơ bản.</p>
+        </div>
+
+        <div class="metric-card">
+          <span>IIP và sản xuất</span>
+          <strong>p = 0,0013</strong>
+          <p>IIP có ý nghĩa mạnh trong mô hình tăng trưởng sản xuất điện theo năm.</p>
+        </div>
+      </div>
+
+      <div class="model-table-wrap">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Mô hình</th>
+              <th>Biến phụ thuộc</th>
+              <th>N</th>
+              <th>R²</th>
+              <th>Phát hiện chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>M1</td>
+              <td>ln tiêu thụ điện</td>
+              <td>60</td>
+              <td>0,8687</td>
+              <td>Xu thế thời gian và CDD24 có ý nghĩa ở mức 1%.</td>
+            </tr>
+            <tr>
+              <td>M3</td>
+              <td>ln tiêu thụ điện, có hiệu ứng tháng</td>
+              <td>60</td>
+              <td>0,9659</td>
+              <td>Mùa vụ tháng 4-8 làm tiêu thụ điện tăng rõ rệt.</td>
+            </tr>
+            <tr>
+              <td>M4</td>
+              <td>Tăng trưởng cầu điện yoy</td>
+              <td>48</td>
+              <td>0,0721</td>
+              <td>IIP chỉ có ý nghĩa yếu ở mức 10%; mô hình tăng trưởng giải thích thấp.</td>
+            </tr>
+            <tr>
+              <td>M6</td>
+              <td>Tăng trưởng sản xuất điện yoy</td>
+              <td>54</td>
+              <td>0,3851</td>
+              <td>IIP có hệ số dương và ý nghĩa ở mức 1%.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="insight-list">
+        <li>Nhu cầu điện Việt Nam chịu ảnh hưởng mạnh bởi xu thế tăng dài hạn và mùa vụ nhiệt độ, đặc biệt trong các tháng nóng.</li>
+        <li>Giá điện bình quân không có ý nghĩa thống kê ổn định trong các mô hình cầu, nên chưa thể kết luận độ co giãn cầu theo giá từ bộ dữ liệu này.</li>
+        <li>IIP phản ánh tốt hơn phía sản xuất điện: khi hoạt động công nghiệp tăng, tăng trưởng sản xuất điện cũng tăng theo.</li>
+        <li>Dữ liệu 2026 chưa đủ cho phân tích cầu điện vì thiếu 6 tháng tiêu thụ; kết luận 2026 nên giới hạn ở sản xuất, giá, IIP, GDP và nhiệt độ.</li>
+      </ul>
+
+      <p class="note">
+        <strong>Tệp kết quả:</strong> xem chi tiết tại
+        <code>ket_qua_mo_hinh_thi_truong_dien_IIP_2021_6T2026.md</code> và script
+        <code>chay_mo_hinh_thi_truong_dien.py</code>.
+      </p>
+    </section>
+
+    <section id="notebooklm" aria-labelledby="tieu-de-notebooklm">
+      <span class="section-number">03 / NOTEBOOKLM RESOURCE</span>
+      <h2 id="tieu-de-notebooklm">Đưa file nghiên cứu .md lên NotebookLM</h2>
+
+      <p class="lead">
+        File kết quả nghiên cứu dạng Markdown có thể dùng làm nguồn tài liệu cho
+        NotebookLM. Cách làm này giúp biến báo cáo phân tích thành một resource để hỏi
+        đáp, tóm tắt, tạo dàn ý bài viết, chuẩn bị thuyết trình hoặc rà soát luận điểm
+        nghiên cứu.
+      </p>
+
+      <div class="topic">
+        <strong>Resource đề xuất</strong>
+        <code>ket_qua_mo_hinh_thi_truong_dien_IIP_2021_6T2026.md</code>
+      </div>
+
+      <ul class="insight-list">
+        <li>Mở NotebookLM, tạo một notebook mới cho đề tài thị trường điện và IIP.</li>
+        <li>Tải file Markdown kết quả mô hình lên làm nguồn chính của notebook.</li>
+        <li>Dùng NotebookLM để hỏi về biến có ý nghĩa thống kê, diễn giải hệ số, hạn chế dữ liệu và gợi ý cấu trúc bài nghiên cứu.</li>
+        <li>Khi cập nhật mô hình, chạy lại script Python rồi tải lại file `.md` mới vào NotebookLM để nguồn luôn khớp với kết quả mới nhất.</li>
+      </ul>
+
+      <p class="note">
+        <strong>Gợi ý câu hỏi trong NotebookLM:</strong> “Tóm tắt 5 phát hiện khoa học
+        quan trọng nhất từ kết quả mô hình”, “Biến nào có ý nghĩa thống kê và nên diễn
+        giải ra sao?”, “Hạn chế dữ liệu nào cần viết trong bài nghiên cứu?”.
+      </p>
+    </section>
+
+    <section id="cong-bo" aria-labelledby="tieu-de-cong-bo">
+      <span class="section-number">04 / DANH MỤC</span>
+      <h2 id="tieu-de-cong-bo">Công bố khoa học</h2>
+
+      <div class="publication-empty">
+        <h3>Danh mục đang được cập nhật</h3>
+        <p>Các bài báo, kỷ yếu hội thảo và sản phẩm học thuật sẽ được bổ sung tại đây.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="nam-hien-tai"></span> Họ và tên · Portfolio nghiên cứu cá nhân
+  </footer>
+
+  <aside class="chatbot" id="chatbot" aria-label="Chatbot thu thập thông tin">
+    <div class="chatbot-window" id="chatbot-window" role="dialog" aria-labelledby="chatbot-title">
+      <div class="chatbot-header">
+        <div>
+          <h2 class="chatbot-title" id="chatbot-title">Trợ lý nghiên cứu</h2>
+          <p class="chatbot-subtitle">Thu thập thông tin liên hệ và mối quan tâm của người xem.</p>
+        </div>
+        <button class="chatbot-close" type="button" id="chatbot-close" aria-label="Đóng chatbot">×</button>
+      </div>
+
+      <div class="chatbot-messages" id="chatbot-messages" aria-live="polite">
+        <p class="chat-message bot">Xin chào, tôi có thể ghi lại thông tin của bạn để chủ portfolio liên hệ lại. Bạn hãy điền biểu mẫu bên dưới nhé.</p>
+      </div>
+
+      <form class="chatbot-form" id="chatbot-form">
+        <div class="chatbot-field">
+          <label for="chat-name">Họ tên</label>
+          <input id="chat-name" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+        </div>
+
+        <div class="chatbot-field">
+          <label for="chat-email">Email</label>
+          <input id="chat-email" name="email" type="email" autocomplete="email" placeholder="email@example.com" required>
+        </div>
+
+        <div class="chatbot-field">
+          <label for="chat-topic">Chủ đề quan tâm</label>
+          <input id="chat-topic" name="topic" type="text" placeholder="Hợp tác nghiên cứu, seminar, góp ý..." required>
+        </div>
+
+        <div class="chatbot-field">
+          <label for="chat-message">Tin nhắn</label>
+          <textarea id="chat-message" name="message" placeholder="Bạn muốn trao đổi điều gì?" required></textarea>
+        </div>
+
+        <div class="chatbot-actions">
+          <button class="chatbot-reset" type="button" id="chatbot-reset">Xóa</button>
+          <button class="chatbot-download" type="button" id="chatbot-download">Tải dữ liệu</button>
+          <button class="chatbot-send" type="submit">Gửi thông tin</button>
+        </div>
+        <p class="chatbot-status" id="chatbot-status" role="status"></p>
+      </form>
+    </div>
+
+    <button class="chatbot-toggle" type="button" id="chatbot-toggle" aria-controls="chatbot-window" aria-expanded="false" aria-label="Mở chatbot">💬</button>
+  </aside>
+
+  <script>
+    document.getElementById("nam-hien-tai").textContent = new Date().getFullYear();
+
+    const links = [...document.querySelectorAll(".menu a")];
+    const sections = [...document.querySelectorAll("header[id], section[id]")];
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+      links.forEach((link) => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === `#${visible.target.id}`
+        );
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.25, 0.5] });
+
+    sections.forEach((section) => observer.observe(section));
+
+    const chatbot = document.getElementById("chatbot");
+    const chatbotToggle = document.getElementById("chatbot-toggle");
+    const chatbotClose = document.getElementById("chatbot-close");
+    const chatbotForm = document.getElementById("chatbot-form");
+    const chatbotMessages = document.getElementById("chatbot-messages");
+    const chatbotStatus = document.getElementById("chatbot-status");
+    const chatbotReset = document.getElementById("chatbot-reset");
+    const chatbotDownload = document.getElementById("chatbot-download");
+
+    function setChatbotOpen(isOpen) {
+      chatbot.classList.toggle("open", isOpen);
+      chatbotToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        document.getElementById("chat-name").focus();
+      }
+    }
+
+    function addChatMessage(text, type) {
+      const message = document.createElement("p");
+      message.className = `chat-message ${type}`;
+      message.textContent = text;
+      chatbotMessages.appendChild(message);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function getSavedContacts() {
+      return JSON.parse(localStorage.getItem("portfolioChatContacts") || "[]");
+    }
+
+    function saveContact(contact) {
+      const contacts = getSavedContacts();
+      contacts.push(contact);
+      localStorage.setItem("portfolioChatContacts", JSON.stringify(contacts));
+    }
+
+    chatbotToggle.addEventListener("click", () => {
+      setChatbotOpen(!chatbot.classList.contains("open"));
+    });
+
+    chatbotClose.addEventListener("click", () => setChatbotOpen(false));
+
+    chatbotReset.addEventListener("click", () => {
+      chatbotForm.reset();
+      chatbotStatus.textContent = "";
+      addChatMessage("Bạn có thể nhập lại thông tin bất cứ lúc nào.", "bot");
+    });
+
+    chatbotDownload.addEventListener("click", () => {
+      const contacts = getSavedContacts();
+      if (!contacts.length) {
+        chatbotStatus.textContent = "Chưa có dữ liệu người dùng để tải.";
+        return;
+      }
+
+      const blob = new Blob([JSON.stringify(contacts, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = url;
+      downloadLink.download = "portfolio-chat-contacts.json";
+      downloadLink.click();
+      URL.revokeObjectURL(url);
+      chatbotStatus.textContent = `Đã tải ${contacts.length} bản ghi người dùng.`;
+    });
+
+    chatbotForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(chatbotForm);
+      const contact = {
+        name: formData.get("name").trim(),
+        email: formData.get("email").trim(),
+        topic: formData.get("topic").trim(),
+        message: formData.get("message").trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      saveContact(contact);
+      addChatMessage(`${contact.name}: ${contact.topic}`, "user");
+      addChatMessage("Cảm ơn bạn. Thông tin đã được lưu tạm trên trình duyệt này để chủ portfolio xem lại.", "bot");
+      chatbotStatus.textContent = "Đã lưu thông tin người dùng trong localStorage.";
+      chatbotForm.reset();
+    });
+  </script>
+</body>
+</html>
